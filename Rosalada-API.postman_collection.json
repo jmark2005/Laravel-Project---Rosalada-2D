@@ -1,0 +1,791 @@
+{
+  "info": {
+    "name": "Rosalada Scholarship API",
+    "_postman_id": "rosalada-scholarship-api-collection",
+    "description": "Postman collection for the Rosalada Scholarship API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "admin_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "ADMIN Panel",
+      "item": [
+        {
+          "name": "Auth (Admin)",
+          "item": [
+            {
+              "name": "Register Admin",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Admin User\",\"email\":\"admin@rosalada.com\",\"password\":\"password123\",\"password_confirmation\":\"password123\"}"
+                },
+                "url": { "raw": "{{base_url}}/register", "host": ["{{base_url}}"], "path": ["register"] }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var json = pm.response.json();",
+                      "if(json.token){ pm.collectionVariables.set('admin_token', json.token); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Login Admin",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email\":\"admin@rosalada.com\",\"password\":\"password123\"}"
+                },
+                "url": { "raw": "{{base_url}}/login", "host": ["{{base_url}}"], "path": ["login"] }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var json=pm.response.json(); if(json.token){pm.collectionVariables.set('admin_token',json.token);}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get Current Admin",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/user", "host": ["{{base_url}}"], "path": ["user"] }
+              }
+            },
+            {
+              "name": "Logout Admin",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/logout", "host": ["{{base_url}}"], "path": ["logout"] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Manage Users (Admin only)",
+          "item": [
+            {
+              "name": "All Users",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/users", "host": ["{{base_url}}"], "path": ["users"] }
+              }
+            },
+            {
+              "name": "Create User",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"first_name\":\"Maria\",\"middle_name\":\"Santos\",\"last_name\":\"Reyes\",\"email\":\"maria@example.com\",\"password\":\"password123\",\"role_id\":2,\"user_status_id\":1}"
+                },
+                "url": { "raw": "{{base_url}}/users", "host": ["{{base_url}}"], "path": ["users"] }
+              }
+            },
+            {
+              "name": "Get User by ID",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/users/1", "host": ["{{base_url}}"], "path": ["users", "1"] }
+              }
+            },
+            {
+              "name": "Update User",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"first_name\":\"Maria\",\"middle_name\":\"Santos\",\"last_name\":\"Cruz\",\"email\":\"maria@example.com\",\"role_id\":2,\"user_status_id\":1}"
+                },
+                "url": { "raw": "{{base_url}}/users/1", "host": ["{{base_url}}"], "path": ["users", "1"] }
+              }
+            },
+            {
+              "name": "Delete User",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/users/1", "host": ["{{base_url}}"], "path": ["users", "1"] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Manage Scholarships (Admin only)",
+          "item": [
+            {
+              "name": "All Scholarships",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/scholarships", "host": ["{{base_url}}"], "path": ["scholarships"] }
+              }
+            },
+            {
+              "name": "Create Scholarship",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"CHED Merit Scholarship\",\"description\":\"For academically excellent students\",\"provider\":\"CHED\",\"slots\":50,\"amount\":10000,\"deadline\":\"2026-06-30\",\"status\":\"active\"}"
+                },
+                "url": { "raw": "{{base_url}}/scholarships", "host": ["{{base_url}}"], "path": ["scholarships"] }
+              }
+            },
+            {
+              "name": "Get Scholarship by ID",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/scholarships/1", "host": ["{{base_url}}"], "path": ["scholarships", "1"] }
+              }
+            },
+            {
+              "name": "Update Scholarship",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"CHED Merit Scholarship\",\"slots\":60,\"amount\":12000,\"deadline\":\"2026-07-31\",\"status\":\"active\"}"
+                },
+                "url": { "raw": "{{base_url}}/scholarships/1", "host": ["{{base_url}}"], "path": ["scholarships", "1"] }
+              }
+            },
+            {
+              "name": "Delete Scholarship",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/scholarships/1", "host": ["{{base_url}}"], "path": ["scholarships", "1"] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Manage Requirements (Admin only)",
+          "item": [
+            {
+              "name": "All Requirements",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/requirements", "host": ["{{base_url}}"], "path": ["requirements"] }
+              }
+            },
+            {
+              "name": "Create Requirement",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"scholarship_id\":1,\"name\":\"Certificate of Registration\",\"description\":\"Current semester COR\",\"is_mandatory\":true}"
+                },
+                "url": { "raw": "{{base_url}}/requirements", "host": ["{{base_url}}"], "path": ["requirements"] }
+              }
+            },
+            {
+              "name": "Get Requirement by ID",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/requirements/1", "host": ["{{base_url}}"], "path": ["requirements", "1"] }
+              }
+            },
+            {
+              "name": "Update Requirement",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Certificate of Registration\",\"description\":\"Updated: COR with grades\",\"is_mandatory\":true}"
+                },
+                "url": { "raw": "{{base_url}}/requirements/1", "host": ["{{base_url}}"], "path": ["requirements", "1"] }
+              }
+            },
+            {
+              "name": "Delete Requirement",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/requirements/1", "host": ["{{base_url}}"], "path": ["requirements", "1"] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Manage Students (Admin only)",
+          "item": [
+            {
+              "name": "All Students",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/students", "host": ["{{base_url}}"], "path": ["students"] }
+              }
+            },
+            {
+              "name": "Create Student",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"first_name\":\"Pedro\",\"middle_name\":\"Lim\",\"last_name\":\"Garcia\",\"id_number\":\"2024-00001\",\"course_id\":1,\"year_level_id\":1,\"section_id\":1}"
+                },
+                "url": { "raw": "{{base_url}}/students", "host": ["{{base_url}}"], "path": ["students"] }
+              }
+            },
+            {
+              "name": "Get Student by ID",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/students/1", "host": ["{{base_url}}"], "path": ["students", "1"] }
+              }
+            },
+            {
+              "name": "Update Student",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"first_name\":\"Pedro\",\"middle_name\":\"Lim\",\"last_name\":\"Garcia\",\"id_number\":\"2024-00001\",\"course_id\":1,\"year_level_id\":2,\"section_id\":1}"
+                },
+                "url": { "raw": "{{base_url}}/students/1", "host": ["{{base_url}}"], "path": ["students", "1"] }
+              }
+            },
+            {
+              "name": "Delete Student",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/students/1", "host": ["{{base_url}}"], "path": ["students", "1"] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Manage Applications (Admin only)",
+          "item": [
+            {
+              "name": "All Applications",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/applications", "host": ["{{base_url}}"], "path": ["applications"] }
+              }
+            },
+            {
+              "name": "Get Application by ID",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/applications/1", "host": ["{{base_url}}"], "path": ["applications", "1"] }
+              }
+            },
+            {
+              "name": "Update Application Status",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\":\"approved\",\"remarks\":\"All requirements verified\"}"
+                },
+                "url": { "raw": "{{base_url}}/applications/1", "host": ["{{base_url}}"], "path": ["applications", "1"] }
+              }
+            },
+            {
+              "name": "Delete Application",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/applications/1", "host": ["{{base_url}}"], "path": ["applications", "1"] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Manage Documents (Admin only)",
+          "item": [
+            {
+              "name": "All Documents",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/documents", "host": ["{{base_url}}"], "path": ["documents"] }
+              }
+            },
+            {
+              "name": "Get Document by ID",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/documents/1", "host": ["{{base_url}}"], "path": ["documents", "1"] }
+              }
+            },
+            {
+              "name": "Update Document Status (form-data)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    { "key": "_method", "value": "PUT", "type": "text" },
+                    { "key": "status", "value": "verified", "type": "text" }
+                  ]
+                },
+                "url": { "raw": "{{base_url}}/documents/1", "host": ["{{base_url}}"], "path": ["documents", "1"] }
+              }
+            },
+            {
+              "name": "Delete Document",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/documents/1", "host": ["{{base_url}}"], "path": ["documents", "1"] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reports (Admin only)",
+          "item": [
+            {
+              "name": "Applicant Report",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/reports/applicants", "host": ["{{base_url}}"], "path": ["reports", "applicants"] }
+              }
+            },
+            {
+              "name": "Scholarship Report",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/reports/scholarships", "host": ["{{base_url}}"], "path": ["reports", "scholarships"] }
+              }
+            },
+            {
+              "name": "Approved Scholars",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/reports/approved", "host": ["{{base_url}}"], "path": ["reports", "approved"] }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "USER Panel",
+      "item": [
+        {
+          "name": "Auth (User)",
+          "item": [
+            {
+              "name": "Register",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"name\":\"Juan Dela Cruz\",\"email\":\"juan@example.com\",\"password\":\"password123\",\"password_confirmation\":\"password123\"}"
+                },
+                "url": { "raw": "{{base_url}}/register", "host": ["{{base_url}}"], "path": ["register"] }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var json = pm.response.json();",
+                      "if(json.token){ pm.collectionVariables.set('user_token', json.token); }"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"email\":\"juan@example.com\",\"password\":\"password123\"}"
+                },
+                "url": { "raw": "{{base_url}}/login", "host": ["{{base_url}}"], "path": ["login"] }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var json=pm.response.json(); if(json.token){pm.collectionVariables.set('user_token',json.token);}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get My Profile",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{user_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/user", "host": ["{{base_url}}"], "path": ["user"] }
+              }
+            },
+            {
+              "name": "Logout",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{user_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/logout", "host": ["{{base_url}}"], "path": ["logout"] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Scholarships (User - Browse)",
+          "item": [
+            {
+              "name": "Browse All Scholarships",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{user_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/scholarships", "host": ["{{base_url}}"], "path": ["scholarships"] }
+              }
+            },
+            {
+              "name": "View Scholarship Details",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{user_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/scholarships/1", "host": ["{{base_url}}"], "path": ["scholarships", "1"] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "My Applications (User)",
+          "item": [
+            {
+              "name": "My Applications",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{user_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/applications", "host": ["{{base_url}}"], "path": ["applications"] }
+              }
+            },
+            {
+              "name": "Submit Application",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{user_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"applicant_id\":1,\"scholarship_id\":1,\"status\":\"pending\",\"application_date\":\"2026-04-18\",\"remarks\":\"I would like to apply for this scholarship\"}"
+                },
+                "url": { "raw": "{{base_url}}/applications", "host": ["{{base_url}}"], "path": ["applications"] }
+              }
+            },
+            {
+              "name": "View Application",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{user_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/applications/1", "host": ["{{base_url}}"], "path": ["applications", "1"] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "My Documents (User)",
+          "item": [
+            {
+              "name": "My Documents",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{user_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/documents", "host": ["{{base_url}}"], "path": ["documents"] }
+              }
+            },
+            {
+              "name": "Upload Document (form-data)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{user_token}}" }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    { "key": "applicant_id", "value": "1", "type": "text" },
+                    { "key": "application_id", "value": "1", "type": "text" },
+                    { "key": "document_type", "value": "Certificate of Registration", "type": "text" },
+                    { "key": "status", "value": "pending", "type": "text" },
+                    { "key": "file", "type": "file", "src": "" }
+                  ]
+                },
+                "url": { "raw": "{{base_url}}/documents", "host": ["{{base_url}}"], "path": ["documents"] }
+              }
+            },
+            {
+              "name": "View Document",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{user_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/documents/1", "host": ["{{base_url}}"], "path": ["documents", "1"] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "My Applicant Profile (User)",
+          "item": [
+            {
+              "name": "Create Applicant Profile",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{user_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"first_name\":\"Juan\",\"last_name\":\"Dela Cruz\",\"email\":\"juan@example.com\",\"phone\":\"09171234567\",\"address\":\"123 Rizal St, Manila\",\"course\":\"BSIT\",\"year_level\":\"2nd Year\",\"status\":\"pending\"}"
+                },
+                "url": { "raw": "{{base_url}}/applicants", "host": ["{{base_url}}"], "path": ["applicants"] }
+              }
+            },
+            {
+              "name": "View My Applicant Profile",
+              "request": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{user_token}}" }
+                ],
+                "url": { "raw": "{{base_url}}/applicants/1", "host": ["{{base_url}}"], "path": ["applicants", "1"] }
+              }
+            },
+            {
+              "name": "Update My Applicant Profile",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer {{user_token}}" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"first_name\":\"Juan\",\"last_name\":\"Dela Cruz\",\"email\":\"juan@example.com\",\"phone\":\"09171234567\",\"address\":\"456 Mabini St, Manila\",\"course\":\"BSIT\",\"year_level\":\"3rd Year\",\"status\":\"pending\"}"
+                },
+                "url": { "raw": "{{base_url}}/applicants/1", "host": ["{{base_url}}"], "path": ["applicants", "1"] }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
